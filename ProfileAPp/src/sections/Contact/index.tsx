@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { profile } from '../../data/profile';
 import SectionWrapper from '../../components/SectionWrapper';
+import Icon from '../../components/Icon';
 import s from './styles.module.scss';
 
 export default function Contact() {
@@ -14,20 +15,18 @@ export default function Contact() {
 
         <div className={s.links}>
           <a href={`mailto:${profile.email}`} className={s.link}>
-            <span className={s.icon}>✉</span>
+            <Icon name="mail" />
             <span>{t('contact.email')}</span>
           </a>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={s.link}>
-            <span className={s.icon}>in</span>
+            <Icon name="linkedin" />
             <span>{t('contact.linkedin')}</span>
           </a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className={s.link}>
-            <span className={s.icon}>⌥</span>
+            <Icon name="github" />
             <span>{t('contact.github')}</span>
           </a>
         </div>
-
-        <p className={s.location}>📍 {t('contact.location')}</p>
       </div>
     </SectionWrapper>
   );

@@ -29,7 +29,7 @@ ProfileAPp/
 │   ├── icons/          # PWA icons (192, 512)
 │   ├── locales/
 │   │   ├── en/         # English translations
-│   │   └── ua/         # Ukrainian translations
+│   │   └── uk/         # Ukrainian translations
 │   └── manifest.json
 ├── src/
 │   ├── components/

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import Icon from '../../components/Icon';
 import s from './styles.module.scss';
 
 export default function Hero() {
@@ -25,6 +26,7 @@ export default function Hero() {
               download="Ihor_Hliadchyshyn_CV.pdf"
               className={s.cvLink}
             >
+              <Icon name="download" />
               {t('hero.downloadCv', 'Download CV')}
             </a>
           </div>
@@ -42,7 +44,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className={s.bgGlow} aria-hidden="true" />
     </section>
   );
 }

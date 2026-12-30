@@ -24,15 +24,3 @@
   line-height: 1.7;
   color: var(--color-text-secondary);
 }
-
-.text-mono {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-gold));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}

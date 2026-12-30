@@ -11,7 +11,6 @@ export default function Experience() {
   return (
     <SectionWrapper id="experience" className={s.experience}>
       <h2 className={s.heading}>{t('experience.heading')}</h2>
-      <p className={s.questLine}>{t('experience.questLine')}</p>
 
       <Timeline />
 

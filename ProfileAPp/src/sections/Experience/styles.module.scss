@@ -7,16 +7,13 @@
 .heading {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 24px;
   text-wrap: balance;
-}
 
-.questLine {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--color-accent-primary);
-  margin-bottom: 56px;
-  letter-spacing: 0.05em;
+  // room for the timeline tooltip
+  @include mobile {
+    margin-bottom: 72px;
+  }
 }
 
 .timeline {
@@ -30,12 +27,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(
-    to bottom,
-    var(--color-accent-primary),
-    var(--color-accent-gold),
-    transparent
-  );
+  background: var(--color-border-hover);
   transform: translateX(-50%);
 
   @include mobile {

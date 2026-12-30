@@ -1,8 +1,7 @@
 .toggle {
   display: flex;
   align-items: center;
-  gap: 2px;
-  font-family: var(--font-mono);
+  gap: 8px;
   font-size: 0.8125rem;
   background: rgba(108, 99, 255, 0.08);
   border: 1px solid var(--color-border);
@@ -17,12 +16,6 @@
   }
 }
 
-.divider {
-  color: var(--color-text-tertiary);
-  margin: 0 1px;
-}
-
 .active {
   color: var(--color-accent-primary);
-  font-weight: 600;
 }

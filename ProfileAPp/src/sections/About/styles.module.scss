@@ -38,11 +38,9 @@
   color: var(--color-text-primary);
 }
 
-.metaIcon {
-  font-size: 1.125rem;
-  width: 28px;
-  text-align: center;
+.metaItem svg {
   flex-shrink: 0;
+  color: var(--color-text-secondary);
 }
 
 .education {
@@ -59,25 +57,13 @@
 }
 
 .eduList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  list-style: disc;
+  padding-left: 18px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-
-  li {
-    position: relative;
-    padding-left: 20px;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--color-text-secondary);
-
-    &::before {
-      content: '▸';
-      position: absolute;
-      left: 0;
-      color: var(--color-accent-primary);
-    }
-  }
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
 }
+

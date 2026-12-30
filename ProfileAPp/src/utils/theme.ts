@@ -54,7 +54,6 @@ export function applyTheme(hue: number) {
   set('--glass-bg', hsla(hue, 18, 4, 0.82));
 
   // Shadows
-  set('--shadow-glow', `0 0 20px ${hsla(hue, 72, 52, 0.32)}`);
   set('--shadow-card', '0 4px 24px hsl(0 0% 0% / 0.4)');
 
   // Save

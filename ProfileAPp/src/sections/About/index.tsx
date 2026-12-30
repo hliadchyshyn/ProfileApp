@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import SectionWrapper from '../../components/SectionWrapper';
+import Icon from '../../components/Icon';
 import s from './styles.module.scss';
 
 export default function About() {
@@ -15,16 +16,12 @@ export default function About() {
 
           <div className={s.meta}>
             <div className={s.metaItem}>
-              <span className={s.metaIcon}>📍</span>
+              <Icon name="pin" />
               <span>{t('about.location')}</span>
             </div>
             <div className={s.metaItem}>
-              <span className={s.metaIcon}>🌐</span>
+              <Icon name="languages" />
               <span>{t('about.languages')}</span>
-            </div>
-            <div className={s.metaItem}>
-              <span className={s.metaIcon}>⚡</span>
-              <span>{t('about.yearsExp')}</span>
             </div>
           </div>
         </div>

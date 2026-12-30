@@ -1,5 +1,6 @@
 {
   "nav": {
+    "menu": "Menu",
     "hero": "Home",
     "about": "About",
     "experience": "Experience",
@@ -11,7 +12,7 @@
     "name": "Ihor Hliadchyshyn",
     "title": "Fullstack Developer",
     "subtitle": "Building modern web applications with React, TypeScript & .NET",
-    "cta": "View My Quest Log",
+    "cta": "View experience",
     "downloadCv": "Download CV"
   },
   "about": {
@@ -19,7 +20,6 @@
     "summary": "Fullstack developer with 11+ years in tech, specializing in React, TypeScript, and C#/.NET. I build web applications end-to-end — from responsive interfaces to scalable backend services — and have hands-on experience with third-party API integrations, legacy codebase modernization, and internal tooling that streamlines business operations.",
     "location": "Kyiv, Ukraine",
     "languages": "Ukrainian (Native), English (Upper-Intermediate)",
-    "yearsExp": "11+ years in tech",
     "education": {
       "heading": "Education",
       "masters": "Master's in Banking Processes & Technologies",
@@ -30,7 +30,8 @@
   },
   "experience": {
     "heading": "Quest Log",
-    "questLine": "Career Quest Line",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details",
     "entries": {
       "nda": {
         "company": "NDA",
@@ -130,7 +131,6 @@
     }
   },
   "timeline": {
-    "label": "Career Timeline",
     "present": "Now"
   },
   "skills": {
@@ -147,7 +147,6 @@
     "subtitle": "Ready for a new quest? Let's connect.",
     "email": "Send Email",
     "linkedin": "LinkedIn Profile",
-    "github": "GitHub",
-    "location": "Kyiv, Ukraine"
+    "github": "GitHub"
   }
 }

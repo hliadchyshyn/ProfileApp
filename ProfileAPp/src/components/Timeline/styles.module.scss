@@ -4,19 +4,6 @@
   margin-bottom: 56px;
 }
 
-.label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 56px;
-
-  @include mobile {
-    margin-bottom: 36px;
-  }
-}
-
 .wrapper {
   position: relative;
 }
@@ -83,73 +70,57 @@
 
 /* ── Tooltip ───────────────────────────────────────────── */
 
+.trackWrap {
+  position: relative;
+}
+
+// --x is the segment's center. Shifting by the same share of the tooltip's own
+// width keeps it inside the track, with the arrow on the segment.
 .tooltip {
+  @include glass;
   position: absolute;
-  bottom: calc(36px + 6px + 16px); // above track + axis gap + spacing
-  transform: translateX(-50%);
+  bottom: calc(100% + 8px);
+  left: var(--x);
+  translate: calc(-1 * var(--x));
   z-index: 20;
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 2px;
-  pointer-events: auto;
+  padding: 6px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: tooltipIn 120ms ease-out both;
 
   // arrow
   &::after {
     content: '';
     position: absolute;
-    bottom: -5px;
-    left: 50%;
+    top: 100%;
+    left: var(--x);
     transform: translateX(-50%);
     border: 5px solid transparent;
     border-top-color: var(--color-bg-elevated);
     border-bottom: none;
   }
-
-  animation: tooltipIn 120ms ease-out both;
-
-  @include mobile {
-    bottom: calc(28px + 6px + 16px);
-  }
 }
 
 @keyframes tooltipIn {
-  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
-  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .tooltipRole {
-  @include glass;
-  border-radius: 8px 8px 0 0;
-  padding: 6px 12px 4px;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-text-primary);
-  white-space: nowrap;
-  border-bottom: none;
 }
 
 .tooltipMeta {
-  @include glass;
-  border-radius: 0 0 8px 8px;
-  padding: 3px 12px 6px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--color-accent-primary);
-  white-space: nowrap;
   display: flex;
-  align-items: center;
-  gap: 6px;
-  border-top: none;
-}
-
-.tooltipDot {
-  display: inline-block;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--color-text-tertiary);
-  flex-shrink: 0;
+  gap: 12px;
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
 }
 
 /* ── Segmented track ───────────────────────────────────── */
@@ -177,7 +148,7 @@
   &:hover,
   &.segmentActive {
     filter: brightness(1.25);
-    opacity: 1 !important;
+    opacity: 1;
     z-index: 2;
   }
 
@@ -217,11 +188,17 @@
 
 .yearMark {
   position: absolute;
-  font-family: var(--font-mono);
   font-size: 0.6875rem;
   color: var(--color-text-tertiary);
   transform: translateX(-50%);
   white-space: nowrap;
+
+  // the last year would overlap "Now"
+  @include mobile {
+    &:nth-last-child(2) {
+      display: none;
+    }
+  }
 
   &::before {
     content: '';
