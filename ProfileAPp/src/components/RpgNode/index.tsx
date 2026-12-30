@@ -16,6 +16,8 @@ export default function RpgNode({ entry, index }: Props) {
 
   const quests = t(`experience.entries.${entry.id}.quests`, { returnObjects: true }) as string[];
   const hasQuests = Array.isArray(quests) && quests.length > 0;
+  const company = t(`experience.entries.${entry.id}.company`);
+  const role = t(`experience.entries.${entry.id}.role`);
   const duration = t(`experience.entries.${entry.id}.duration`);
 
   return (
@@ -28,8 +30,8 @@ export default function RpgNode({ entry, index }: Props) {
         className={`${s.card} ${!hasQuests ? s.static : ''}`}
         onClick={hasQuests ? () => setExpanded(!expanded) : undefined}
       >
-        <p className={s.company}>{t(`experience.entries.${entry.id}.company`)}</p>
-        <h3 className={s.role}>{t(`experience.entries.${entry.id}.role`)}</h3>
+        {company !== role && <p className={s.company}>{company}</p>}
+        <h3 className={s.role}>{role}</h3>
         <div className={s.period}>
           <span>{t(`experience.entries.${entry.id}.period`)}</span>
           {duration && <span>{duration}</span>}

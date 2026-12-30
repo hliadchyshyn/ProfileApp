@@ -39,6 +39,12 @@ export default function Timeline() {
   const entryText = (e: TEntry, field: 'role' | 'company' | 'duration') =>
     t(`experience.entries.${e.id}.${field}`);
 
+  // Set drops the company when it repeats the role (NDA)
+  const entryFacts = (e: TEntry) =>
+    [...new Set([entryText(e, 'role'), entryText(e, 'company'), entryText(e, 'duration')])].filter(Boolean);
+
+  const [activeRole, ...activeMeta] = activeEntry ? entryFacts(activeEntry) : [];
+
   return (
     <div className={s.root}>
       <div className={s.wrapper}>
@@ -65,13 +71,17 @@ export default function Timeline() {
           {activeEntry && (
             <div
               className={s.tooltip}
+              role="tooltip"
               style={{ '--x': `${((activeEntry.startMonth + activeEntry.months / 2) / TOTAL_MONTHS) * 100}%` } as CSSProperties}
             >
-              <span className={s.tooltipRole}>{entryText(activeEntry, 'role')}</span>
-              <span className={s.tooltipMeta}>
-                <span>{entryText(activeEntry, 'company')}</span>
-                <span>{entryText(activeEntry, 'duration')}</span>
-              </span>
+              <span className={s.tooltipRole}>{activeRole}</span>
+              {activeMeta.length > 0 && (
+                <span className={s.tooltipMeta}>
+                  {activeMeta.map((fact) => (
+                    <span key={fact}>{fact}</span>
+                  ))}
+                </span>
+              )}
             </div>
           )}
 
@@ -81,7 +91,7 @@ export default function Timeline() {
               <div
                 key={e.id}
                 role="listitem"
-                aria-label={[entryText(e, 'role'), entryText(e, 'company'), entryText(e, 'duration')].filter(Boolean).join(', ')}
+                aria-label={entryFacts(e).join(', ')}
                 className={`${s.segment} ${s[`r_${e.rarity}`]} ${activeEntry === e ? s.segmentActive : ''}`}
                 style={{ width: `${(e.months / TOTAL_MONTHS) * 100}%` }}
                 onMouseEnter={() => setActiveEntry(e)}

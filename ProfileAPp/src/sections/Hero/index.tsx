@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import Icon from '../../components/Icon';
+import Portrait from '../../components/Portrait';
 import s from './styles.module.scss';
 
 export default function Hero() {
@@ -32,17 +33,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className={s.photoWrap} aria-hidden="false">
-          <div className={s.photoRing}>
-            <img
-              src="/avatar.png"
-              alt="Ihor Hliadchyshyn"
-              className={s.photo}
-              width={280}
-              height={280}
-            />
-          </div>
-        </div>
+        <Portrait />
       </div>
     </section>
   );

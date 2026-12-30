@@ -59,6 +59,7 @@ npm install
 npm run dev       # http://localhost:5173
 npm run build     # production build → dist/
 npm run preview   # preview production build
+npm test          # unit and component tests
 ```
 
 ## Deploy
